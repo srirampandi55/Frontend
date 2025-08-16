@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Dashboard - Role-Based Learning Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Role Selection Screen -->
+    <div id="roleSelector" class="role-selector">
+        <div class="role-selector__container">
+            <div class="card role-selector__card">
+                <div class="card__body">
+                    <h1 class="role-selector__title">Welcome to LMS Dashboard</h1>
+                    <p class="role-selector__subtitle">Please select your role to continue</p>
+                    <div class="role-selector__buttons">
+                        <button class="btn btn--primary btn--lg role-btn" data-role="admin">
+                            <i class="fas fa-user-shield"></i>
+                            <span>Admin</span>
+                            <small>System management & analytics</small>
+                        </button>
+                        <button class="btn btn--primary btn--lg role-btn" data-role="student">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Student</span>
+                            <small>Course progress & learning</small>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="dashboard hidden">
+        <!-- Header -->
+        <header class="dashboard__header">
+            <div class="header__content">
+                <div class="header__left">
+                    <button class="header__menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="header__title">LMS Dashboard</h1>
+                </div>
+                <div class="header__right">
+                    <div class="header__role" id="currentRole">
+                        <span class="status status--info" id="roleIndicator">Admin</span>
+                    </div>
+                    <div class="header__user">
+                        <img src="https://via.placeholder.com/40/007bff/ffffff?text=JD" alt="User Avatar" class="header__avatar" id="userAvatar">
+                        <span class="header__username" id="userName">John Doe</span>
+                    </div>
+                    <button class="btn btn--secondary btn--sm" id="switchRole">
+                        <i class="fas fa-exchange-alt"></i>
+                        Switch Role
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <nav class="dashboard__sidebar" id="sidebar">
+            <ul class="sidebar__menu" id="sidebarMenu">
+                <!-- Menu items will be populated by JavaScript -->
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard__main">
+            <div class="main__content" id="mainContent">
+                <!-- Content will be populated by JavaScript based on role -->
+            </div>
+        </main>
+
+        <!-- Floating Chatbot Button -->
+        <button class="chatbot__toggle" id="chatbotToggle">
+            <i class="fas fa-comment"></i>
+        </button>
+    </div>
+
+    <!-- Chatbot Modal -->
+    <div class="chatbot__modal hidden" id="chatbotModal">
+        <div class="chatbot__container">
+            <div class="chatbot__header">
+                <h3>LMS Assistant</h3>
+                <button class="chatbot__close" id="chatbotClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chatbot__messages" id="chatbotMessages">
+                <div class="chat__message chat__message--bot">
+                    <div class="chat__avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="chat__content">
+                        <p>Hello! I'm your LMS assistant. Ask me anything about your dashboard or request to see charts!</p>
+                        <small class="chat__time">Just now</small>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot__input">
+                <input type="text" id="chatInput" placeholder="Type your message..." class="form-control">
+                <button class="btn btn--primary" id="chatSend">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Templates for Dynamic Content -->
+    <template id="chartTemplate">
+        <div class="chart__container">
+            <canvas></canvas>
+        </div>
+    </template>
+
+    <template id="statsCardTemplate">
+        <div class="stats-card">
+            <div class="stats-card__icon">
+                <i class="stats-card__icon-element"></i>
+            </div>
+            <div class="stats-card__content">
+                <div class="stats-card__value"></div>
+                <div class="stats-card__label"></div>
+                <div class="stats-card__change"></div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tableTemplate">
+        <div class="table-widget">
+            <div class="table-widget__header">
+                <h3 class="table-widget__title"></h3>
+            </div>
+            <div class="table-widget__content">
+                <table class="table">
+                    <thead class="table__head"></thead>
+                    <tbody class="table__body"></tbody>
+                </table>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
